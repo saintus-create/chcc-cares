@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import { fileURLToPath } from "url";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 const rawPort = process.env.PORT;
@@ -52,6 +53,18 @@ export default defineConfig({
       "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
     },
     dedupe: ["react", "react-dom"],
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        loadPaths: [
+          path.resolve(import.meta.dirname, "node_modules/@uswds/uswds/packages"),
+          path.resolve(import.meta.dirname, "node_modules/@uswds/uswds"),
+          path.resolve(import.meta.dirname, "node_modules"),
+        ],
+        silenceDeprecations: ["color-functions", "global-builtin", "import"],
+      },
+    },
   },
   root: path.resolve(import.meta.dirname),
   build: {
